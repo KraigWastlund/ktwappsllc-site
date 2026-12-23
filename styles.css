@@ -245,10 +245,25 @@ main {
   font-size: 1.5rem;
 }
 
+.prose h3 {
+  margin-top: 1.5rem;
+  font-size: 1.125rem;
+  line-height: 1.3;
+}
+
 .prose p,
+.prose ul,
 .prose address {
   max-width: 65ch;
   margin-top: 0.8rem;
+}
+
+.prose ul {
+  padding-left: 1.25rem;
+}
+
+.prose li + li {
+  margin-top: 0.5rem;
 }
 
 .prose .meta {
