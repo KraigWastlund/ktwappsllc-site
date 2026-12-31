@@ -8,10 +8,30 @@
   <meta name="description" content="Independent apps for iPhone and Android from KTW APPS LLC.">
   <meta name="theme-color" content="#f3f0e8" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#141513" media="(prefers-color-scheme: dark)">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://ktwappsllc.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="KTW APPS LLC">
+  <meta property="og:title" content="KTW APPS LLC">
+  <meta property="og:description" content="Independent apps for iPhone and Android from KTW APPS LLC.">
+  <meta property="og:url" content="https://ktwappsllc.com/">
+  <meta property="og:image" content="https://ktwappsllc.com/assets/og-image.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="KTW APPS with icons for Yak Yak Chat, Boing, RideSpeed and Lost in Spacey">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="KTW APPS LLC">
+  <meta name="twitter:description" content="Independent apps for iPhone and Android from KTW APPS LLC.">
+  <meta name="twitter:url" content="https://ktwappsllc.com/">
+  <meta name="twitter:image" content="https://ktwappsllc.com/assets/og-image.jpg">
+  <meta name="twitter:image:alt" content="KTW APPS with icons for Yak Yak Chat, Boing, RideSpeed and Lost in Spacey">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" sizes="any">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body class="home">
   <a class="skip" href="#content">Skip to content</a>
   <main id="content" tabindex="-1">
     <div class="wrap">
@@ -23,48 +43,103 @@
 
       <section class="apps" aria-labelledby="apps-heading">
         <h2 id="apps-heading">Apps</h2>
-        <!--
-          Store links and a description go inside each app card, after the name.
-          Leave them out until the real URL and wording exist.
-
-          <li class="app-card">
-            <h3>App Name</h3>
-            <p>One sentence about the app.</p>
-            <p class="store-links">
-              <a href="https://apps.apple.com/app/idXXXXXXXX">App Store</a>
-              <a href="https://play.google.com/store/apps/details?id=com.example.app">Google Play</a>
-            </p>
-          </li>
-        -->
         <ul class="app-list">
-          <li class="app-card">
-            <span class="app-index" aria-hidden="true">01</span>
-            <h3>StudBuddy</h3>
-            <p class="store-links"><a href="https://apps.apple.com/us/app/stud-buddy/id6747852558" aria-label="StudBuddy on the App Store">App Store</a></p>
+          <li class="app-card" id="yak-yak">
+            <div class="app-details">
+              <div class="app-heading">
+                <img class="app-icon" src="assets/apps/yak-yak-icon.webp" width="64" height="64" alt="" decoding="async">
+                <h3>Yak Yak Chat</h3>
+              </div>
+              <p class="app-description">Messaging for families, friends and groups.</p>
+              <p class="store-links">
+                <a href="https://apps.apple.com/us/app/yak-yak-chat/id6850793184" aria-label="Yak Yak Chat on the App Store">App Store</a>
+              </p>
+            </div>
+            <div class="app-preview">
+              <img src="assets/apps/yak-yak-screen.webp" width="368" height="800" alt="Yak Yak Chat showing a family conversation" loading="eager" decoding="async">
+            </div>
           </li>
-          <li class="app-card">
-            <span class="app-index" aria-hidden="true">02</span>
-            <h3>RideSpeed</h3>
-            <p class="store-links"><a href="https://apps.apple.com/us/app/ridespeed-motorcycle-gps/id1507079238" aria-label="RideSpeed on the App Store">App Store</a></p>
+          <li class="app-card" id="boing">
+            <div class="app-details">
+              <div class="app-heading">
+                <img class="app-icon" src="assets/apps/boing-icon.webp" width="64" height="64" alt="" decoding="async">
+                <h3>Boing</h3>
+              </div>
+              <p class="app-description">A fast neon brick breaker where you aim and fire.</p>
+              <p class="store-links">
+                <a href="https://apps.apple.com/us/app/boing/id6450435508" aria-label="Boing on the App Store">App Store</a>
+              </p>
+            </div>
+            <div class="app-preview">
+              <img src="assets/apps/boing-screen.webp" width="368" height="800" alt="Boing neon brick-breaking gameplay" loading="lazy" decoding="async">
+            </div>
           </li>
-          <li class="app-card">
-            <span class="app-index" aria-hidden="true">03</span>
-            <h3>Lost in Spacey</h3>
-            <p class="store-links"><a href="https://apps.apple.com/us/app/lost-in-spacey/id1061237934" aria-label="Lost in Spacey on the App Store">App Store</a></p>
+          <li class="app-card" id="ridespeed">
+            <div class="app-details">
+              <div class="app-heading">
+                <img class="app-icon" src="assets/apps/ridespeed-icon.webp" width="64" height="64" alt="" decoding="async">
+                <h3>RideSpeed</h3>
+              </div>
+              <p class="app-description">A motorcycle speedometer and dashboard with a live map.</p>
+              <p class="store-links">
+                <a href="https://apps.apple.com/us/app/ridespeed-motorcycle-gps/id1507079238" aria-label="RideSpeed on the App Store">App Store</a>
+                <a class="secondary" href="https://play.google.com/store/apps/details?id=com.v2kapps.motometer" aria-label="RideSpeed on Google Play">Google Play</a>
+              </p>
+            </div>
+            <div class="app-preview">
+              <img src="assets/apps/ridespeed-screen.webp" width="368" height="800" alt="RideSpeed speedometer displayed over a map" loading="lazy" decoding="async">
+            </div>
           </li>
-          <li class="app-card">
-            <span class="app-index" aria-hidden="true">04</span>
-            <h3>Boing</h3>
+          <li class="app-card" id="lost-in-spacey">
+            <div class="app-details">
+              <div class="app-heading">
+                <img class="app-icon" src="assets/apps/lost-in-spacey-icon.webp" width="64" height="64" alt="" decoding="async">
+                <h3>Lost in Spacey</h3>
+              </div>
+              <p class="app-description">A turn-based space puzzle about getting home.</p>
+              <p class="store-links">
+                <a href="https://apps.apple.com/us/app/lost-in-spacey/id1061237934" aria-label="Lost in Spacey on the App Store">App Store</a>
+              </p>
+            </div>
+            <div class="app-preview">
+              <img src="assets/apps/lost-in-spacey-screen.webp" width="368" height="800" alt="Lost in Spacey main menu" loading="lazy" decoding="async">
+            </div>
           </li>
-          <li class="app-card">
-            <span class="app-index" aria-hidden="true">05</span>
-            <h3>Metric/Imperial Units</h3>
-            <p class="store-links"><a href="https://apps.apple.com/us/app/metric-imperial-units/id1535707109" aria-label="Metric/Imperial Units on the App Store">App Store</a></p>
+        </ul>
+      </section>
+
+      <section class="apps more-apps" aria-labelledby="more-apps-heading">
+        <h2 id="more-apps-heading">More apps</h2>
+        <ul class="app-list">
+          <li class="app-card app-card-small" id="studbuddy">
+            <div class="app-details">
+              <div class="app-heading">
+                <img class="app-icon" src="assets/apps/studbuddy-icon.webp" width="64" height="64" alt="" decoding="async">
+                <h3>StudBuddy</h3>
+              </div>
+              <p class="app-description">A calculator for fractional inches and feet.</p>
+              <p class="store-links">
+                <a href="https://apps.apple.com/us/app/stud-buddy/id6747852558" aria-label="StudBuddy on the App Store">App Store</a>
+              </p>
+            </div>
+            <div class="app-preview">
+              <img src="assets/apps/studbuddy-screen.webp" width="222" height="480" alt="StudBuddy fractional measurement calculator" loading="lazy" decoding="async">
+            </div>
           </li>
-          <li class="app-card">
-            <span class="app-index" aria-hidden="true">06</span>
-            <h3>Yak Yak</h3>
-            <p class="store-links"><a href="https://apps.apple.com/us/app/yak-yak-chat/id6850793184" aria-label="Yak Yak on the App Store">App Store</a> <a href="https://play.google.com/store/apps/details?id=com.ktw.circumvent" aria-label="Yak Yak on Google Play">Google Play</a></p>
+          <li class="app-card app-card-small" id="metric-imperial">
+            <div class="app-details">
+              <div class="app-heading">
+                <img class="app-icon" src="assets/apps/metric-imperial-icon.webp" width="64" height="64" alt="" decoding="async">
+                <h3>Metric/Imperial Units</h3>
+              </div>
+              <p class="app-description">Converts between metric and imperial units.</p>
+              <p class="store-links">
+                <a href="https://apps.apple.com/us/app/metric-imperial-units/id1535707109" aria-label="Metric/Imperial Units on the App Store">App Store</a>
+              </p>
+            </div>
+            <div class="app-preview">
+              <img src="assets/apps/metric-imperial-screen.webp" width="270" height="480" alt="Metric/Imperial Units temperature conversion screen" loading="lazy" decoding="async">
+            </div>
           </li>
         </ul>
       </section>
@@ -79,6 +154,14 @@
           <li><a href="support/">Support</a></li>
           <li><a href="privacy/">Privacy</a></li>
           <li><a href="terms/">Terms</a></li>
+          <li><a href="mailto:support@ktwappsllc.com">support@ktwappsllc.com</a></li>
+        </ul>
+      </nav>
+      <nav class="social-links" aria-label="Social media">
+        <ul>
+          <li><a href="https://www.tiktok.com/@ktwapps" rel="me">TikTok</a></li>
+          <li><a href="https://www.instagram.com/ktwappsllc/" rel="me">Instagram</a></li>
+          <li><a href="https://www.youtube.com/@ktwappsllc" rel="me">YouTube</a></li>
         </ul>
       </nav>
     </div>
