@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Get Yak Yak · KTW APPS LLC</title>
+  <meta name="description" content="A simple messaging app for families, friends and groups. Get it for iPhone or Android.">
+  <meta name="theme-color" content="#f3f0e8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#141513" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://ktwappsllc.com/get/yakyak/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="KTW APPS LLC">
+  <meta property="og:title" content="Chat with me on Yak Yak">
+  <meta property="og:description" content="A simple messaging app for families, friends and groups. Get it for iPhone or Android.">
+  <meta property="og:url" content="https://ktwappsllc.com/get/yakyak/">
+  <meta property="og:image" content="https://ktwappsllc.com/assets/og-yakyak.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Yak Yak, a simple messaging app for iPhone and Android">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../favicon.ico" sizes="32x32">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml" sizes="any">
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png" sizes="180x180">
+  <link rel="stylesheet" href="../../styles.css">
+  <style>
+    .get-icon { display: block; width: 5rem; height: 5rem; margin-bottom: 1.1rem; border-radius: 22%; box-shadow: 0 0 0 1px var(--line); }
+    .prose .store-links { margin-top: 1.5rem; gap: .75rem; }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../../">KTW APPS LLC<span class="visually-hidden"> home</span></a>
+    </div>
+  </header>
+  <main id="content" class="wrap prose" tabindex="-1">
+    <img class="get-icon" src="../../assets/apps/yak-yak-icon.webp" width="80" height="80" alt="">
+    <h1>Get Yak Yak</h1>
+    <p class="lead">A simple messaging app for families, friends and groups. Choose your phone.</p>
+    <!-- Phones are sent to these same two links by the script below. To change where Android goes, edit only
+         the get-android line: the Google Play listing, or ../../beta/ for the beta sign-up. -->
+    <p class="store-links">
+      <a id="get-ios" href="https://apps.apple.com/app/id6850793184">iPhone or iPad</a>
+      <a id="get-android" href="https://play.google.com/store/apps/details?id=com.ktw.circumvent">Android</a>
+    </p>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© 2026 KTW APPS LLC</p>
+      <nav aria-label="Footer">
+        <ul>
+          <li><a href="../../support/">Support</a></li>
+          <li><a href="../../privacy/">Privacy</a></li>
+          <li><a href="../../terms/">Terms</a></li>
+          <li><a href="mailto:support@ktwappsllc.com">support@ktwappsllc.com</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var ua = navigator.userAgent || "";
+      // Messages builds its preview in a web view that runs scripts. Keep it here so it shows our card.
+      if (/facebookexternalhit|Twitterbot|Googlebot/i.test(ua)) return;
+      // An iPad asks for desktop sites by default, so it says it is a Mac, but no Mac has a touch screen.
+      var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+      var id = ios ? "get-ios" : (/Android/i.test(ua) ? "get-android" : "");
+      if (id) location.replace(document.getElementById(id).href);
+    })();
+  </script>
+</body>
+</html>
