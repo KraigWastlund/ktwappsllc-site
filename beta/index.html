@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Join the Yak Yak beta · KTW APPS LLC</title>
+  <meta name="description" content="Sign up to beta test Yak Yak Chat on iPhone or Android.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#f3f0e8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#141513" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://ktwappsllc.com/beta/">
+  <link rel="icon" href="../favicon.ico" sizes="32x32">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" sizes="any">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png" sizes="180x180">
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .beta-form { display: grid; gap: 1.1rem; margin-top: 1.5rem; max-width: 26rem; }
+    .beta-form label, .beta-form legend { font-weight: 600; }
+    .beta-form input[type="text"], .beta-form input[type="email"] {
+      display: block; width: 100%; margin-top: .35rem; padding: .7rem .8rem;
+      font: inherit; color: var(--text); background: var(--bg-elev);
+      border: 1px solid var(--line); border-radius: 10px;
+    }
+    .beta-form fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: .4rem; }
+    .choice { display: flex; align-items: center; gap: .6rem; padding: .55rem .8rem; border: 1px solid var(--line); border-radius: 10px; background: var(--bg-elev); font-weight: 400 !important; cursor: pointer; }
+    .choice input { width: 1.15rem; height: 1.15rem; accent-color: var(--accent); }
+    .beta-form button {
+      font: inherit; font-weight: 600; padding: .85rem 1rem; border: 0; border-radius: 12px;
+      background: var(--accent); color: var(--bg); cursor: pointer;
+    }
+    .beta-form button[disabled] { opacity: .6; cursor: default; }
+    .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+    .msg { margin-top: 1rem; }
+    .msg.error { color: #b3261e; }
+    @media (prefers-color-scheme: dark) { .msg.error { color: #ffb4ab; } }
+    .steps { margin-top: 1rem; padding-left: 1.3rem; }
+    .steps li { margin: .5rem 0; }
+    .note { color: var(--muted); }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../">KTW APPS LLC<span class="visually-hidden"> home</span></a>
+    </div>
+  </header>
+  <main id="content" class="wrap prose" tabindex="-1">
+    <section id="signup">
+      <h1>Join the Yak Yak beta</h1>
+      <p class="lead">Try new Yak Yak features before anyone else. Tell us where to send your invite.</p>
+      <form class="beta-form" id="beta-form" novalidate>
+        <label>Your name
+          <input type="text" name="name" autocomplete="name" maxlength="80" required>
+        </label>
+        <label>Email
+          <input type="email" name="email" autocomplete="email" maxlength="254" required>
+        </label>
+        <fieldset>
+          <legend>Your phone</legend>
+          <label class="choice"><input type="radio" name="platform" value="iphone" required> iPhone</label>
+          <label class="choice"><input type="radio" name="platform" value="android"> Android</label>
+          <label class="choice"><input type="radio" name="platform" value="both"> Both</label>
+        </fieldset>
+        <div class="hp" aria-hidden="true">
+          <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+        </div>
+        <button type="submit">Join the beta</button>
+        <p class="msg error" id="error" role="alert" hidden></p>
+        <p class="note">iPhone invites go to the email of your Apple Account. Android invites go to the Google account on your phone.</p>
+      </form>
+    </section>
+
+    <section id="done" hidden>
+      <h1>Thanks, <span id="done-name">you're signed up</span>!</h1>
+
+      <div id="done-iphone" hidden>
+        <h2>On your iPhone</h2>
+        <ol class="steps" id="iphone-steps"></ol>
+      </div>
+
+      <div id="done-android" hidden>
+        <h2>On your Android phone</h2>
+        <ol class="steps">
+          <li>Kraig will add your email to Yak Yak's Android testers and send you the Google Play opt-in link.</li>
+          <li>Open that link on your phone, tap <strong>Become a tester</strong>, then install Yak Yak from Google Play.</li>
+        </ol>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© 2026 KTW APPS LLC</p>
+      <nav aria-label="Footer">
+        <ul>
+          <li><a href="../support/">Support</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+          <li><a href="../terms/">Terms</a></li>
+          <li><a href="mailto:support@ktwappsllc.com">support@ktwappsllc.com</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var ENDPOINT = "https://us-central1-circumvent-ktw.cloudfunctions.net/betaSignup";
+      var form = document.getElementById("beta-form");
+      var error = document.getElementById("error");
+      var ua = navigator.userAgent || "";
+      var guess = /android/i.test(ua) ? "android" : (/iphone|ipad|ipod/i.test(ua) ? "iphone" : "");
+      if (guess) {
+        var radio = form.querySelector('input[name="platform"][value="' + guess + '"]');
+        if (radio) radio.checked = true;
+      }
+
+      function showError(text) {
+        error.textContent = text;
+        error.hidden = false;
+      }
+
+      function iphoneSteps(status) {
+        var tf = 'Install <a href="https://apps.apple.com/app/testflight/id899247664">TestFlight</a> from the App Store, then open the Yak Yak invite in TestFlight and install Yak Yak.';
+        if (status === "added" || status === "already_tester") {
+          return ["Check your email for Apple's TestFlight invite to Yak Yak.", tf];
+        }
+        if (status === "full") {
+          return ["The Yak Yak iPhone beta is full right now (Apple allows 100 internal testers). Kraig has your sign-up and will let you know if a spot opens."];
+        }
+        if (status === "error" || status === "paused") {
+          return ["We got your sign-up, but your iPhone invite needs a manual step. Kraig has been notified and will follow up."];
+        }
+        return [
+          'Check your email for an invitation from <strong>App Store Connect</strong> and tap <strong>Accept invitation</strong>. Sign in with your Apple Account. This makes you a tester on our team.',
+          "Within about 15 minutes of accepting, Apple emails you a TestFlight invite to Yak Yak.",
+          tf
+        ];
+      }
+
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        error.hidden = true;
+        var data = new FormData(form);
+        var name = String(data.get("name") || "").trim();
+        var email = String(data.get("email") || "").trim();
+        var platform = String(data.get("platform") || "");
+        if (!name) return showError("Please enter your name.");
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return showError("Please enter a valid email address.");
+        if (!platform) return showError("Please choose iPhone, Android, or Both.");
+        var button = form.querySelector("button");
+        button.disabled = true;
+        button.textContent = "Signing up…";
+        fetch(ENDPOINT, {
+          method: "POST",
+          headers: {"Content-Type": "application/json"},
+          body: JSON.stringify({name: name, email: email, platform: platform, website: String(data.get("website") || "")})
+        }).then(function (response) {
+          return response.json().catch(function () { return {}; }).then(function (body) {
+            if (!response.ok || !body.ok) throw new Error(body.message || "Something went wrong. Please try again.");
+            return body;
+          });
+        }).then(function (body) {
+          document.getElementById("done-name").textContent = name.split(" ")[0];
+          if (body.ios) {
+            var list = document.getElementById("iphone-steps");
+            list.innerHTML = "";
+            iphoneSteps(body.ios.status).forEach(function (step) {
+              var li = document.createElement("li");
+              li.innerHTML = step;
+              list.appendChild(li);
+            });
+            document.getElementById("done-iphone").hidden = false;
+          }
+          if (body.android) document.getElementById("done-android").hidden = false;
+          document.getElementById("signup").hidden = true;
+          document.getElementById("done").hidden = false;
+          window.scrollTo(0, 0);
+        }).catch(function (e) {
+          showError(e && e.message ? e.message : "Something went wrong. Please try again.");
+        }).then(function () {
+          button.disabled = false;
+          button.textContent = "Join the beta";
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
